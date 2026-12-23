@@ -4,7 +4,7 @@ export const samplePosts: Post[] = [
   {
     id: "first-post",
     slug: "first-post",
-    title: "ポートフォリオ制作を始めました",
+    title: "今日の学習記録",
     description:
       "Next.jsの雛形を起動し、これから制作するサイトの目的を整理しました。",
     content: [
@@ -14,7 +14,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-11-07T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-01.svg",
+       url: "/images/my-work.jpg",
       width: 1200,
       height: 675,
     },
@@ -50,9 +50,9 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-10-24T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-03.svg",
-      width: 1200,
-      height: 675,
+  url: "/images/my-work.jpg",
+  width: 1200,
+  height: 675,
+},
     },
-  },
 ];
