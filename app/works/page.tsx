@@ -19,6 +19,8 @@ export default async function WorksPage() {
         <p>授業や自主学習で制作した作品と、制作中に工夫した点を紹介します。</p>
       </header>
 
+      {works.length === 0 ? <p>作品はまだありません。</p> : null}
+
       <div className={styles.list}>
         {works.map((work) => (
           <WorkCard key={work.id} work={work} />

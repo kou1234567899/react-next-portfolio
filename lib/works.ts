@@ -1,10 +1,43 @@
+import "server-only";
+import type { MicroCMSImage, MicroCMSListContent } from "microcms-js-sdk";
+import { getMicroCMSClient } from "@/lib/microcms";
 import { sampleWorks } from "@/data/sample-works";
 import type { Work } from "@/types/work";
 
+type CMSWork = {
+  title: string;
+  description?: string;
+  content?: string;
+  thumbnail?: MicroCMSImage;
+} & MicroCMSListContent;
+
+function toWork(item: CMSWork): Work {
+  const image = item.thumbnail;
+  const thumbnail = image && image.width && image.height
+    ? { url: image.url, width: image.width, height: image.height }
+    : undefined;
+
+  return {
+    id: item.id,
+    slug: item.id,
+    title: item.title,
+    description: item.description ?? "",
+    content: item.content ?? "",
+    thumbnail,
+  };
+}
+
 export async function getWorks(): Promise<Work[]> {
-  return sampleWorks;
+  const client = getMicroCMSClient();
+  const response = await client.getList<CMSWork>({
+    endpoint: "works",
+    queries: { limit: 100, orders: "-publishedAt" },
+    customRequestInit: { cache: "no-store" },
+  });
+
+  return response.contents.map(toWork);
 }
 
 export async function getWorkBySlug(slug: string): Promise<Work | undefined> {
-  return sampleWorks.find((work) => work.slug === slug);
+  return sampleWorks.find((item) => item.slug === slug);
 }

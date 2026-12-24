@@ -36,8 +36,7 @@ export async function getPosts(): Promise<Post[]> {
     queries: { limit: 100, orders: "-publishedAt" },
     customRequestInit: { cache: "no-store" },
   });
-  console.log("blogs", response.totalCount, response.contents.map(({ id, title }) => ({ id, title })));
-return response.contents.map(toPost);
+  return response.contents.map(toPost);
 
 }
 
