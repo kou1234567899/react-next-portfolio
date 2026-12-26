@@ -1,7 +1,7 @@
 import "server-only";
 import type { MicroCMSImage, MicroCMSListContent } from "microcms-js-sdk";
 import { getMicroCMSClient } from "@/lib/microcms";
-import { sampleWorks } from "@/data/sample-works";
+import { isCMSNotFound } from "@/lib/cms-errors";
 import type { Work } from "@/types/work";
 
 type CMSWork = {
@@ -39,5 +39,25 @@ export async function getWorks(): Promise<Work[]> {
 }
 
 export async function getWorkBySlug(slug: string): Promise<Work | undefined> {
-  return sampleWorks.find((item) => item.slug === slug);
+  const client = getMicroCMSClient();
+
+  try {
+    const item = await client.getListDetail<CMSWork>({
+      endpoint: "works",
+      contentId: encodeURIComponent(slug),
+      customRequestInit: { cache: "no-store" },
+    });
+
+    return toWork(item);
+  } catch (error) {
+    if (!isCMSNotFound(error)) throw error;
+
+    await client.getList<CMSWork>({
+      endpoint: "works",
+      queries: { limit: 0 },
+      customRequestInit: { cache: "no-store" },
+    });
+
+    return undefined;
+  }
 }

@@ -1,7 +1,7 @@
 import "server-only";
 import type { MicroCMSImage, MicroCMSListContent } from "microcms-js-sdk";
 import { getMicroCMSClient } from "@/lib/microcms";
-import { samplePosts } from "@/data/sample-posts";
+import { isCMSNotFound } from "@/lib/cms-errors";
 import type { Post } from "@/types/post";
 
 type CMSPost = {
@@ -41,5 +41,25 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  return samplePosts.find((item) => item.slug === slug);
+  const client = getMicroCMSClient();
+
+  try {
+    const item = await client.getListDetail<CMSPost>({
+      endpoint: "blogs",
+      contentId: encodeURIComponent(slug),
+      customRequestInit: { cache: "no-store" },
+    });
+
+    return toPost(item);
+  } catch (error) {
+    if (!isCMSNotFound(error)) throw error;
+
+    await client.getList<CMSPost>({
+      endpoint: "blogs",
+      queries: { limit: 0 },
+      customRequestInit: { cache: "no-store" },
+    });
+
+    return undefined;
+  }
 }
