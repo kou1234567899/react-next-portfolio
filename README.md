@@ -133,3 +133,46 @@ Notionのコードは `curriculum/steps` と対応しています。[教材の�
 
 自己紹介文の行間を広げて、読みやすくしました。
 背景色を変更して、落ち着いた雰囲気にしました。
+## ポートフォリオについて
+
+ITエンジニアを目指す学生として、
+制作した作品やプログラミングの学習記録を紹介するサイトです。
+
+## 公開URL
+
+https://react-next-portfolio-seven-ruddy.vercel.app/
+
+## 使用技術
+
+- HTML
+- CSS
+- TypeScript
+- React
+- Next.js
+- microCMS
+- GitHub
+- Vercel
+
+## 起動方法
+
+1. npm ci
+2. .env.local に必要な環境変数を設定する
+3. npm run dev
+
+## 必要な環境変数
+
+- MICROCMS_SERVICE_DOMAIN
+- MICROCMS_API_KEY
+- NEXT_PUBLIC_SITE_URL
+
+## 動作確認
+
+microCMSの記事と作品の更新が公開サイトに
+反映されることを確認しました。
+
+## 今後の改善
+
+- スマートフォンでの表示確認
+- サイトの品質改善
+- プロフィールとデザインの変更
+- 最終動作確認
